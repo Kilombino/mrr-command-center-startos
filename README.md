@@ -14,7 +14,7 @@
 - **Volume `main`:**
   - `store.json` (volume root, not visible to the app): the sign-in password, generated on install.
   - `data/` mounted at `/data` (`MRR_DATA_DIR`): `config.json` (the linked MRR key, the pool profile, settings), state, `audit.db`.
-- **Dependency:** DATUM Gateway (`datum`), required and running, any version (flavored versions like `#kilombino:0.5.0:0`). Its `main` volume, subpath `data`, is mounted read-only at `/datum`.
+- **Dependencies (1.7.0: optional):** DATUM Gateway (`datum`, any flavor such as `#kilombino:0.5.0:0`) and Paul's Datum (BLAKE2b) Companion (`datum-blake2b`), each enabled while it is installed. The config of each installed one is mounted read-only at `/datum/<id>` (`datum`: volume `main`, subpath `data`, `datum_gateway_config.json`; `datum-blake2b`: volume `main`, `store.json`).
 - **Environment:**
 
 | Variable | Value |
@@ -23,12 +23,10 @@
 | `MRR_PACKAGED` | `1` |
 | `MRR_PORT` | `7160` |
 | `MRR_DASHBOARD_PASSWORD` | the password in `store.json` |
-| `MRR_PASSWORD_HINT` | "La contraseña está en StartOS: Acciones, Mostrar contraseña." |
-| `MRR_DATUM_CONFIG` | `/datum/datum_gateway_config.json` (the app reads `api.admin_password` from it) |
-| `MRR_GATEWAY_URL` | `http://<bridge address>` of DATUM's host `main`, port 7152 (`sdk.host.getBridgeAddress`); unset while DATUM publishes no binding |
-| `MRR_GATEWAY_PASSWORD` | `api.admin_password` read from DATUM's config by the package, in case the file is not readable by uid 1000 |
+| `MRR_PASSWORD_HINT` | `startos` (the sign-in page shows where the password is, in the browser's language) |
+| `MRR_DATUM_HINTS_JSON` | one entry per installed DATUM package: id, name, stratum port (23334 / 23336), `http://<bridge address>` of its web UI (`sdk.host.getBridgeAddress`) and its admin password; the dashboard checks each page and stratum, uses the only one and offers the rest in *Tus gateways* |
 
-  main restarts when the password, DATUM's bridge address or DATUM's admin password change.
+  main restarts when the password changes, or a DATUM package is installed or removed, or its bridge address or admin password change.
 - **MRR API key:** linked from inside the dashboard after sign-in; nothing to configure in StartOS.
 
 ## Actions
@@ -42,7 +40,7 @@ The whole `main` volume: password, MRR key, settings, state and audit database.
 
 ## Diagnosing
 
-- *Gateway unreachable* in the dashboard: DATUM must be running; check that its API (port 7152) answers and that its admin password is set (DATUM's Reset Password action).
+- *Gateway unreachable* in the dashboard: the DATUM package must be running (or set your gateway by hand in *Tus gateways*); check that its API (port 7152) answers and that its admin password is set (DATUM's Reset Password action).
 - Rentals deliver nothing: the MRR pool profile must point at DATUM's stratum from the internet (public IP/domain and the stratum port forwarded on the router).
 
 ## License

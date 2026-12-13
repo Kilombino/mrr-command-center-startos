@@ -1,19 +1,43 @@
-import { datumDescription } from './manifest/i18n'
+import { datumBlake2bDescription, datumDescription } from './manifest/i18n'
 import { sdk } from './sdk'
-import { datumId } from './utils'
+import { datumApps } from './utils'
 
-// The dashboard reads DATUM's config file (its API port and admin password) and polls its
-// API to measure what each rental delivers. Any version: DATUM ships flavored versions
-// (#kilombino:…), and the config file and the UI port are the same in all of them.
-const datum = sdk.Dependency.required(datumId, {
+// 1.7.0: no DATUM is required any more. Each DATUM package the dashboard knows is an
+// optional dependency, enabled while it is installed: then the dashboard mounts its
+// config read-only (the API's admin password), reaches its web UI over the bridge, and
+// offers it in "Tus gateways" with its stratum port, using it on its own when it is the
+// only one. Without any, the gateway is set by hand in the dashboard.
+const installed =
+  (id: string) =>
+  async ({
+    effects,
+  }: {
+    effects: Parameters<typeof sdk.getServiceManifest>[0]
+  }) =>
+    sdk.getServiceManifest(effects, id, (m) => m != null).const()
+
+const datum = sdk.Dependency.optional(datumApps.datum.id, {
   description: datumDescription,
   metadata: {
     title: 'Datum Gateway',
     icon: 'https://raw.githubusercontent.com/Horizon-btc/datum-gateway-startos/master/icon.svg',
   },
-  kind: 'running',
+  kind: 'exists',
   versionRange: '*',
-  healthChecks: ['datum'],
+  enabled: installed(datumApps.datum.id),
 })
 
-export const dependencies = sdk.Dependencies.of().addDependency(datum)
+const datumBlake2b = sdk.Dependency.optional(datumApps.datumBlake2b.id, {
+  description: datumBlake2bDescription,
+  metadata: {
+    title: 'Datum (BLAKE2b) Companion',
+    icon: 'https://raw.githubusercontent.com/paulscode/datum-blake2b-startos/master/icon.png',
+  },
+  kind: 'exists',
+  versionRange: '*',
+  enabled: installed(datumApps.datumBlake2b.id),
+})
+
+export const dependencies = sdk.Dependencies.of()
+  .addDependency(datum)
+  .addDependency(datumBlake2b)

@@ -14,7 +14,9 @@ export const long = {
 
 export const datumDescription = {
   en_US:
-    "Its config gives the dashboard the API's admin password, and its API shows what each rental delivers",
+    "Optional: when installed, the dashboard finds it, reads its API's admin password and shows what each rental delivers to it",
   es_ES:
-    'Su configuración le da al dashboard la contraseña de administración de la API, y su API muestra lo que entrega cada alquiler',
+    'Opcional: si está instalado, el dashboard lo encuentra, lee la contraseña de administración de su API y muestra lo que le entrega cada alquiler',
 }
+
+export const datumBlake2bDescription = datumDescription

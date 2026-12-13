@@ -4,12 +4,11 @@ import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { sdk } from './sdk'
 import {
+  DatumApp,
   dataSubpath,
-  datumConfigFile,
-  datumConfigSubpath,
-  datumGatewayUrl,
-  datumId,
-  datumVolumeId,
+  datumApps,
+  datumMount,
+  datumUrl,
   mnt,
   passwordHint,
   uiPort,
@@ -26,46 +25,64 @@ export const main = sdk.setupMain(async ({ effects }) => {
     .const(effects)
   if (!password) throw new Error(i18n('The service has not been set up yet'))
 
-  // DATUM's API over the LXC bridge (http://host:port), undefined while DATUM has no
-  // binding; .const() restarts main when it appears or moves.
-  const gatewayUrl = await datumGatewayUrl(effects)
+  // 1.7.0: every installed DATUM package (all optional). .const() restarts main when one is
+  // installed or removed, or its UI address moves.
+  const found: DatumApp[] = []
+  for (const app of Object.values(datumApps)) {
+    const there = await sdk
+      .getServiceManifest(effects, app.id, (m) => m != null)
+      .const()
+    if (there) found.push(app)
+  }
+
+  let mounts = sdk.Mounts.of().mountVolume({
+    volumeId: 'main',
+    subpath: dataSubpath,
+    mountpoint: mnt.data,
+    readonly: false,
+  })
+  for (const app of found) {
+    // its config, read-only: the dashboard takes the API's admin password from it
+    mounts = mounts.mountDependency<T.SDKManifest>({
+      dependencyId: app.id,
+      volumeId: app.volumeId,
+      subpath: app.subpath,
+      mountpoint: datumMount(app),
+      readonly: true,
+    })
+  }
 
   const sub = await sdk.SubContainer.eager(
     effects,
     { imageId: 'mrr-command-center' },
-    sdk.Mounts.of()
-      .mountVolume({
-        volumeId: 'main',
-        subpath: dataSubpath,
-        mountpoint: mnt.data,
-        readonly: false,
-      })
-      // DATUM's own config, read-only: the dashboard takes the API's admin password
-      // from it (and the port, though MRR_GATEWAY_URL gives the bridge address).
-      .mountDependency<T.SDKManifest>({
-        dependencyId: datumId,
-        volumeId: datumVolumeId,
-        subpath: datumConfigSubpath,
-        mountpoint: mnt.datum,
-        readonly: true,
-      }),
+    mounts,
     'mrr-command-center',
   )
 
-  // Restart when DATUM's admin password changes (its Reset Password action), and pass
-  // it as MRR_GATEWAY_PASSWORD too, in case the file is not readable by uid 1000.
+  // What the dashboard is told about each one (MRR_DATUM_HINTS_JSON): it checks the page
+  // and the stratum itself, offers them in "Tus gateways" and uses the only one. A password
+  // change (DATUM's Reset Password action) restarts main through .const().
   const rootfs = await sub.rootfs
-  const gatewayPassword = await FileHelper.json(
-    `${rootfs}${mnt.datum}/${datumConfigFile}`,
-    z.looseObject({
-      api: z
-        .looseObject({ admin_password: z.string().optional().catch(undefined) })
-        .optional()
-        .catch(undefined),
-    }),
-  )
-    .read((c) => c.api?.admin_password)
-    .const(effects)
+  const hints = []
+  for (const app of found) {
+    const url = await datumUrl(effects, app)
+    const password = await FileHelper.json(
+      `${rootfs}${datumMount(app)}/${app.file}`,
+      z.looseObject({}).catch({}),
+    )
+      .read((j) => app.password(j) ?? '')
+      .const(effects)
+      .catch(() => '')
+    hints.push({
+      id: app.id,
+      name: app.name,
+      chain: 'blake2b',
+      stratum_port: app.stratumPort,
+      api_url: url ?? '',
+      user: 'admin',
+      password: password ?? '',
+    })
+  }
 
   const env: Record<string, string> = {
     MRR_DATA_DIR: mnt.data,
@@ -73,10 +90,8 @@ export const main = sdk.setupMain(async ({ effects }) => {
     MRR_PORT: String(uiPort),
     MRR_DASHBOARD_PASSWORD: password,
     MRR_PASSWORD_HINT: passwordHint,
-    MRR_DATUM_CONFIG: `${mnt.datum}/${datumConfigFile}`,
+    MRR_DATUM_HINTS_JSON: JSON.stringify(hints),
   }
-  if (gatewayUrl) env.MRR_GATEWAY_URL = gatewayUrl
-  if (gatewayPassword) env.MRR_GATEWAY_PASSWORD = gatewayPassword
 
   return (
     sdk.Daemons.of(effects)

@@ -1,12 +1,12 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '1.6.9:0',
+  version: '1.7.0:0',
   releaseNotes: {
     en_US:
-      'MRR Command Center 1.6.9: new page order (comparison, market, finished rentals, active rentals, gateways, ASICs, alerts, automatic rentals, logs) with every section folding, all closed except the market. The cheap-hashrate alerts take the filters of the automatic rentals (minimum RPI, price, per-hour maximum, TH/s and hours ranges, 24 h and 30 min performance, regions; empty = no filter); new rigs without RPI are left out unless ticked. The Telegram box of the price alerts saves itself and is no longer unticked by the refresh. Includes 1.6.8 (test Nostr and Telegram separately), 1.6.7, 1.6.6 and 1.6.5 (audit.db corruption fix with runtime self-recovery, Telegram alerts, automatic rentals off/simulating by default, hide data, big rent confirmations, cancel unpaid PyBLØCK orders).',
+      'MRR Command Center 1.7.0: DATUM is no longer a required dependency. Datum Gateway and Datum (BLAKE2b) Companion are optional: the dashboard finds the installed ones with their stratum port and status page, uses the only one (or the only one with miners) and offers the others in "Tus gateways" to use or save; without any, set your gateway by hand. New card with the expected earnings of the hashrate reaching your gateway, and per rental against its cost, from mempool.kilombino.com (configurable). The interface is in English, Spanish, Portuguese, French, German and Italian, from your browser or chosen at the top.',
     es_ES:
-      'MRR Command Center 1.6.9: orden nuevo de la página (cotejo, mercado, terminados, alquileres en marcha, gateways, ASICs, avisos, alquiler automático, logs) con todas las secciones plegables, cerradas salvo el mercado. Los avisos de hashrate barato usan los filtros del alquiler automático (RPI mínimo, precio, máximo por hora, rangos de TH/s y horas, rendimiento 24 h y 30 min, regiones; vacío = sin filtro); los rigs nuevos sin RPI quedan fuera salvo que se marque la casilla. La casilla de Telegram de los avisos de precio se guarda sola y la recarga ya no la desmarca. Incluye la 1.6.8 (probar Nostr y Telegram por separado), la 1.6.7, la 1.6.6 y la 1.6.5 (arreglo de audit.db dañado con autorrecuperación, avisos por Telegram, alquiler automático apagado y simulando por defecto, ocultar datos, confirmaciones grandes, cancelar pedidos de PyBLØCK sin pagar).',
+      'MRR Command Center 1.7.0: DATUM ya no es una dependencia obligatoria. Datum Gateway y Datum (BLAKE2b) Companion son opcionales: el panel encuentra los instalados con su puerto stratum y su página de estado, usa el único (o el único con mineros) y ofrece los demás en "Tus gateways" para usarlos o guardarlos; sin ninguno, pon tu gateway a mano. Tarjeta nueva con lo que se espera que gane el hashrate que llega a tu gateway, y cada alquiler frente a su coste, con mempool.kilombino.com (configurable). La interfaz está en inglés, español, portugués, francés, alemán e italiano, según el navegador o elegido arriba.',
   },
   migrations: {
     up: async ({ effects }) => {},
