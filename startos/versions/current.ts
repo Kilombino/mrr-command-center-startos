@@ -1,12 +1,12 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '1.7.1:0',
+  version: '1.7.2:0',
   releaseNotes: {
     en_US:
-      'MRR Command Center 1.7.1: far fewer calls to the MRR API, so it no longer runs into MRR\'s 100 calls a minute ("API Limit Reached"): your rentals are read in one call, the balance every 5 minutes (at once after renting), pools every 15 minutes, and every call goes through one budget with priorities. "Actualizar mercado" really reads MRR again and replaces the table; if MRR fails, the card says how old the listing is. New read-only TideHash box in the market card: minimum bid, free capacity, top bids and how it compares with the cheapest MRR rig plus fee.',
+      "MRR Command Center 1.7.2: the panel now sees all your running rentals (MRR hands them out 25 at a time and only the first 25 were read, so the count, the hashrate paid for, the audit and the automatic rentals missed the rest). Renting several rigs in a row no longer fails with the panel's own API budget message. Automatic rentals react as soon as a fresh MRR listing comes in, and can re-rent on the fly (off by default) the rigs whose last finished rental delivered at least a set % of what was paid, as soon as they are back on the market. Continent regions show their name instead of a globe.",
     es_ES:
-      'MRR Command Center 1.7.1: muchas menos llamadas a la API de MRR, así que ya no choca con su límite de 100 por minuto ("API Limit Reached"): tus alquileres se leen en una llamada, el saldo cada 5 minutos (al momento tras alquilar), los pools cada 15 minutos, y todas las llamadas pasan por un presupuesto con prioridades. "Actualizar mercado" vuelve a leer MRR de verdad y sustituye la tabla; si MRR falla, la tarjeta dice de cuándo es el listado. Caja nueva de TideHash (solo lectura) en el mercado: puja mínima, capacidad libre, mejores pujas y la comparación con el rig más barato de MRR con su comisión.',
+      'MRR Command Center 1.7.2: el panel ve ya todos tus alquileres en marcha (MRR los da de 25 en 25 y solo se leían los 25 primeros, así que el recuento, el hashrate pagado, la auditoría y el automático se saltaban el resto). Alquilar varios rigs seguidos ya no falla con el aviso del presupuesto de API del propio panel. El alquiler automático reacciona en cuanto llega un listado nuevo de MRR y puede re-alquilar al vuelo (apagado por defecto) los rigs cuyo último alquiler terminado dio al menos un % de lo pagado, en cuanto vuelven al mercado. Las regiones de continente muestran su nombre en vez de un globo.',
   },
   migrations: {
     up: async ({ effects }) => {},
