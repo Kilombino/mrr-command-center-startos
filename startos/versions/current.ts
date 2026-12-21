@@ -1,12 +1,12 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '1.7.2:0',
+  version: '1.7.3:0',
   releaseNotes: {
     en_US:
-      "MRR Command Center 1.7.2: the panel now sees all your running rentals (MRR hands them out 25 at a time and only the first 25 were read, so the count, the hashrate paid for, the audit and the automatic rentals missed the rest). Renting several rigs in a row no longer fails with the panel's own API budget message. Automatic rentals react as soon as a fresh MRR listing comes in, and can re-rent on the fly (off by default) the rigs whose last finished rental delivered at least a set % of what was paid, as soon as they are back on the market. Continent regions show their name instead of a globe.",
+      "MRR Command Center 1.7.3: the price alerts can be turned on with only Telegram (with the bot set up and no npub it was refused, because the check did not see the bot's settings). The mid-rental warning to the owner now waits for half the rental by default (it was a quarter); when it goes out and what counts as short are set next to its switch, and each running rental can have it switched off or its own point. The MRR API key card folds like the other cards, folded once a key is linked.",
     es_ES:
-      'MRR Command Center 1.7.2: el panel ve ya todos tus alquileres en marcha (MRR los da de 25 en 25 y solo se leían los 25 primeros, así que el recuento, el hashrate pagado, la auditoría y el automático se saltaban el resto). Alquilar varios rigs seguidos ya no falla con el aviso del presupuesto de API del propio panel. El alquiler automático reacciona en cuanto llega un listado nuevo de MRR y puede re-alquilar al vuelo (apagado por defecto) los rigs cuyo último alquiler terminado dio al menos un % de lo pagado, en cuanto vuelven al mercado. Las regiones de continente muestran su nombre en vez de un globo.',
+      'MRR Command Center 1.7.3: los avisos de precio se pueden activar solo con Telegram (con el bot configurado y sin npub se negaba, porque la comprobación no veía los ajustes del bot). El aviso al dueño a medio alquiler espera ahora por defecto a la mitad del alquiler (antes, un cuarto); cuándo sale y qué cuenta como corto se ajustan junto a su interruptor, y cada alquiler en marcha puede tenerlo apagado o con su propio punto. La tarjeta de la clave API de MRR se pliega como las demás, plegada cuando ya hay clave.',
   },
   migrations: {
     up: async ({ effects }) => {},
