@@ -1,12 +1,12 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '1.7.3:0',
+  version: '1.7.4:0',
   releaseNotes: {
     en_US:
-      "MRR Command Center 1.7.3: the price alerts can be turned on with only Telegram (with the bot set up and no npub it was refused, because the check did not see the bot's settings). The mid-rental warning to the owner now waits for half the rental by default (it was a quarter); when it goes out and what counts as short are set next to its switch, and each running rental can have it switched off or its own point. The MRR API key card folds like the other cards, folded once a key is linked.",
+      "MRR Command Center 1.7.4: the blacklist can be exported and imported by rig ID. Export shows it as rig IDs, one per line with the rig's name and why it is there after a #, to copy or download; import takes pasted or uploaded rig IDs or MRR rig links, shows how many are new, already there or not valid before saving, and adds them without taking anything off (replacing the whole list asks for a confirmation first). Automatic rentals at once: up to 1000 (it was 50); the daily budget, the maximum per rental and the price ceiling still limit the spending.",
     es_ES:
-      'MRR Command Center 1.7.3: los avisos de precio se pueden activar solo con Telegram (con el bot configurado y sin npub se negaba, porque la comprobación no veía los ajustes del bot). El aviso al dueño a medio alquiler espera ahora por defecto a la mitad del alquiler (antes, un cuarto); cuándo sale y qué cuenta como corto se ajustan junto a su interruptor, y cada alquiler en marcha puede tenerlo apagado o con su propio punto. La tarjeta de la clave API de MRR se pliega como las demás, plegada cuando ya hay clave.',
+      'MRR Command Center 1.7.4: la lista negra se puede exportar e importar por ID de rig. Exportar la muestra como IDs de rig, uno por línea con el nombre del rig y por qué está tras un #, para copiar o descargar; importar acepta IDs o enlaces de rigs de MRR pegados o en un archivo, enseña cuántos son nuevos, ya estaban o no son válidos antes de guardar, y los añade sin quitar nada (reemplazar la lista entera pide confirmación antes). Alquileres automáticos a la vez: hasta 1000 (antes 50); el gasto lo siguen limitando el presupuesto diario, el máximo por alquiler y el precio máximo.',
   },
   migrations: {
     up: async ({ effects }) => {},
