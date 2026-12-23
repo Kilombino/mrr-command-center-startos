@@ -1,12 +1,12 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '1.7.4:0',
+  version: '1.7.5:0',
   releaseNotes: {
     en_US:
-      "MRR Command Center 1.7.4: the blacklist can be exported and imported by rig ID. Export shows it as rig IDs, one per line with the rig's name and why it is there after a #, to copy or download; import takes pasted or uploaded rig IDs or MRR rig links, shows how many are new, already there or not valid before saving, and adds them without taking anything off (replacing the whole list asks for a confirmation first). Automatic rentals at once: up to 1000 (it was 50); the daily budget, the maximum per rental and the price ceiling still limit the spending.",
+      'MRR Command Center 1.7.5: when MRR clearly refuses an automatic rental ("This rig is presently unavailable": someone else took the rig), nothing was rented, so that rig is skipped without counting it and the automatic rentals go on with the next one; only a doubtful answer (timeout, lost connection, server error) still switches them off. The automatic-rental fields save themselves when you leave them (while renting for real, never half-typed), with an unsaved / saving / saved ✓ note and the wrong field in red; turning on real renting still asks first. Simulate now uses the values in the form without saving them, and it never rents. Bigger Save and Simulate now buttons, in a bar that stays at hand while editing, also on a phone.',
     es_ES:
-      'MRR Command Center 1.7.4: la lista negra se puede exportar e importar por ID de rig. Exportar la muestra como IDs de rig, uno por línea con el nombre del rig y por qué está tras un #, para copiar o descargar; importar acepta IDs o enlaces de rigs de MRR pegados o en un archivo, enseña cuántos son nuevos, ya estaban o no son válidos antes de guardar, y los añade sin quitar nada (reemplazar la lista entera pide confirmación antes). Alquileres automáticos a la vez: hasta 1000 (antes 50); el gasto lo siguen limitando el presupuesto diario, el máximo por alquiler y el precio máximo.',
+      'MRR Command Center 1.7.5: cuando MRR rechaza claramente un alquiler automático («This rig is presently unavailable»: otro se llevó el rig), no se ha alquilado nada, así que ese rig se salta sin contarlo y el alquiler automático sigue con el siguiente; solo una respuesta dudosa (tiempo agotado, conexión perdida, error del servidor) lo sigue apagando. Los campos del alquiler automático se guardan solos al salir de ellos (alquilando de verdad, nunca a medio escribir), con aviso de cambios sin guardar / guardando / guardado ✓ y el campo erróneo en rojo; encender el alquiler de verdad sigue pidiendo confirmación. Simular ahora usa los valores del formulario sin guardarlos y nunca alquila. Botones Guardar y Simular ahora más grandes, en una barra que queda a mano mientras editas, también en el móvil.',
   },
   migrations: {
     up: async ({ effects }) => {},
