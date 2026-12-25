@@ -1,12 +1,12 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '1.7.7:0',
+  version: '1.7.8:0',
   releaseNotes: {
     en_US:
-      'MRR Command Center 1.7.7: the expected earnings no longer drop to 0 sats a day. Some mempool builds for Bitcoin BLAKE2b report the current difficulty as hashes per block (2^32 times the usual value), so the estimate came out as 0; the panel now takes the difficulty from the bits of the latest block, which mean the same everywhere, and only falls back to the reported value (divided by 2^32 when it is in hashes).',
+      "MRR Command Center 1.7.8: webhooks as an optional third channel for every notice (ntfy, Discord or JSON), each with its own test button. With a read-only API key the rental audit no longer tries to reassign workers; rentals that share a worker show as shared instead of being measured with someone else's hashrate, with a calm note on how to fix it. MRR's address.mrr{#rnid} gives each rental its own worker without write permission.",
     es_ES:
-      'MRR Command Center 1.7.7: las ganancias esperadas ya no caen a 0 sats al día. Algunas mempool de Bitcoin BLAKE2b dan la dificultad actual en hashes por bloque (2^32 veces el valor normal) y la estimación salía 0; el panel ahora toma la dificultad de los bits del último bloque, que significan lo mismo en todas partes, y solo usa el valor que da la mempool como respaldo (dividido entre 2^32 cuando viene en hashes).',
+      'MRR Command Center 1.7.8: webhooks como tercer canal opcional para todos los avisos (ntfy, Discord o JSON), cada uno con su botón de prueba. Con una clave API de solo lectura, el cotejo ya no intenta reasignar workers; los alquileres con worker compartido salen como compartidos, en vez de medirse con el hashrate de otros, con una nota tranquila que explica cómo arreglarlo. Con address.mrr{#rnid} de MRR, cada alquiler tiene su propio worker sin permiso de escritura.',
   },
   migrations: {
     up: async ({ effects }) => {},
