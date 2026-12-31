@@ -7,7 +7,7 @@ const dict = {
   'The dashboard is ready': 3,
   'The dashboard is not ready': 4,
   Dashboard: 5,
-  'Rent hashrate on MiningRigRentals and audit what each rental delivers to your DATUM gateway': 6,
+  'Buy hashrate on MiningRigRentals and audit what each rental delivers to your DATUM gateway': 6,
   'Show password': 7,
   "The dashboard's sign-in password": 8,
   'Dashboard password': 9,

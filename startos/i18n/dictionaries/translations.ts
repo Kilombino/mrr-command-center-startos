@@ -8,7 +8,7 @@ export default {
     3: 'El dashboard está listo',
     4: 'El dashboard no está listo',
     5: 'Dashboard',
-    6: 'Alquila hashrate en MiningRigRentals y audita lo que cada alquiler entrega a tu gateway DATUM',
+    6: 'Compra hashrate en MiningRigRentals y audita lo que cada alquiler entrega a tu gateway DATUM',
     7: 'Mostrar contraseña',
     8: 'La contraseña para entrar en el dashboard',
     9: 'Contraseña del dashboard',

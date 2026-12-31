@@ -13,7 +13,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
     name: i18n('Dashboard'),
     id: uiInterfaceId,
     description: i18n(
-      'Rent hashrate on MiningRigRentals and audit what each rental delivers to your DATUM gateway',
+      'Buy hashrate on MiningRigRentals and audit what each rental delivers to your DATUM gateway',
     ),
     type: 'ui',
     schemeOverride: null,
